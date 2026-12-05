@@ -1,0 +1,40 @@
+package com.br.DiegoMelo.ToDoList.Database.Entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.*;
+import jakarta.persistence.GenerationType;
+
+import java.time.LocalDate;
+
+// anotações lombok para gerar getter,setters e construtores com e sem os paramentros
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@ToString
+// é uma entidade, uma classe java que representa uma tabela no banco de dados
+@Entity
+// criando a tabela com o nome tarefa
+@Table(name = "tarefa")
+public class ToDoListEntity {
+
+    // este atributo sera o Id , o Id sera ggerado automaticamente a cada nova inserção no banco de dados
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    // anotação dizendo que este campo não popde ficar vazio
+    @NotBlank
+    private String nome;
+    // neste caso não pode ficar nulo
+    @NotNull
+    private LocalDate dataCriacao;
+    private boolean concluido;
+
+
+}

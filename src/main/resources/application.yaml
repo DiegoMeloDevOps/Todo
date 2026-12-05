@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: ToDoList
+ # Configurações do banco de dados
+  datasource:
+    url: jdbc:postgresql://localhost:5432/todo
+    username: ${DB_USERNAME} # passando uma variavel de ambiente para não hardcodar os dados sensiveis
+    password: ${DB_PASSWORD}
+      # informar o driver do banco de dados
+    driver-class-name: org.postgresql.Driver
+  # configurações do jpa
+  jpa:
+    hibernate:
+      # o ddl é para como o hibernate deve se comportar
+      #com os dados e tabela toda vez que iniciar a aplicação nesse casso so atualizar as entidades das tabelas e seus campos
+      ddl-auto: update
+      # exibir os comandos sql no terminal de forma legivel
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
