@@ -1,13 +1,10 @@
 package com.br.DiegoMelo.ToDoList.Database.Entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import com.br.DiegoMelo.ToDoList.Enums.StatusTarefa;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
-import jakarta.persistence.GenerationType;
 
 import java.time.LocalDate;
 
@@ -34,7 +31,8 @@ public class ToDoListEntity {
     // neste caso não pode ficar nulo
     @NotNull
     private LocalDate dataCriacao;
-    private boolean concluido;
+    @Enumerated(EnumType.STRING)
+    private StatusTarefa status;
 
 
 }
