@@ -8,7 +8,10 @@ import com.br.DiegoMelo.ToDoList.Dto.TodoDtoResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
 
 // identicamos esta classe como o service , que sera responsavel por aplicar as regras de negocio
 @Service
@@ -19,6 +22,7 @@ public class TodoService {
     // desta forma temos uma baixa dependencia no sentido que se fizermos modificações no repository não quebrara nossa aplicação
     private final TodoRepository todoRepository;
 
+    // criar tarefa
     public ToDoListEntity criarTarefa(TodoDtoRequest todoDto){
 
         // estou passando os atributos do objeto dto para o todoEntity desta forma,
@@ -28,9 +32,10 @@ public class TodoService {
                         .nome(todoDto.getNome())
                         .dataCriacao(todoDto.getDataCriacao())
                         .status(todoDto.getStatus())
+                       .descricao(todoDto.getDescricao())
                 .build());
     }
-
+    // listar todas as tarefas
     public List<TodoDtoResponse> listaTarefas(){
         // chamei um TodoDtoResponse pois o dto normal não possui Id por isso criei um que possuia esse atributo
        return todoRepository.findAll().stream().map(tarefa -> TodoDtoResponse.builder()
@@ -39,10 +44,48 @@ public class TodoService {
                .nome(tarefa.getNome())
                .dataCriacao(tarefa.getDataCriacao())
                .status(tarefa.getStatus())
+                       .descricao(tarefa.getDescricao())
                .build())
                .toList();
 
     }
 
+    // buscar por id
+    public Optional<TodoDtoResponse> buscarPorId(Long id){
+
+        // como o optional retorna um tipo entity precisamos fazer um casting para um DtoResponse
+        return todoRepository.findById(id).map(tarefa -> new TodoDtoResponse(
+                tarefa.getId(),
+                tarefa.getNome(),
+                tarefa.getDataCriacao(),
+                tarefa.getStatus(),
+                tarefa.getDescricao()
+                ));
+
+    }
+    // atualizar
+    // recebemos um DtoRequest (nao possui id), o id sera passado no segundo parametro
+    public void atualizarTarefa(TodoDtoRequest todoDtoRequest,Long id) {
+
+        // recebemos a entity do banco de dados atraves do metodo find by id
+        ToDoListEntity tarefa = todoRepository.findById(id).orElseThrow(() -> new RuntimeException("Tarefa não Encontrada"));
+        //quando o banco de dados encontrar o id o objeto passara a ser o mesmo "objeto" armazenado do banco de dados
+
+        // e aqui atualizamos os valores dele
+        tarefa.setNome(todoDtoRequest.getNome());
+        tarefa.setDataCriacao(todoDtoRequest.getDataCriacao());
+        tarefa.setStatus(todoDtoRequest.getStatus());
+        tarefa.setDescricao(todoDtoRequest.getDescricao());
+
+        // e confirmamos salvando no banco de dados
+        todoRepository.save(tarefa);
+
+    }
+
+    public void deletarTarefa(Long id){
+
+        todoRepository.deleteById(id);
+
+    }
 
 }

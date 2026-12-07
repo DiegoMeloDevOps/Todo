@@ -24,5 +24,6 @@ public class TodoDtoResponse {
     private String nome;
     private LocalDate dataCriacao;
     private StatusTarefa status;
+    private String descricao;
 
 }

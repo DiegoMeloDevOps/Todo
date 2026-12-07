@@ -33,6 +33,7 @@ public class ToDoListEntity {
     private LocalDate dataCriacao;
     @Enumerated(EnumType.STRING)
     private StatusTarefa status;
+    private String descricao;
 
 
 }
