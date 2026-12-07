@@ -22,9 +22,9 @@ public class TodoDtoRequest {
     // a classe é quase semelhante a entity, ela so não tera seu id
     // pois o usuario não tera como saber qual é o Id da tarefa
     // da mesma forma tem que ter a anotação que os campos não podem ser nulos
-    @NotBlank
+    @NotBlank(message = "Nome não pode ficar vazio!")
     private String nome;
-    @NotNull
+    @NotNull(message = "Data tem que ser preenchida corretamente, Não pode ficar Vazia!")
     private LocalDate dataCriacao;
 
     @Enumerated(EnumType.STRING)

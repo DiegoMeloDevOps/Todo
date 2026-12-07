@@ -5,6 +5,8 @@ import com.br.DiegoMelo.ToDoList.Database.Entity.ToDoListEntity;
 import com.br.DiegoMelo.ToDoList.Database.Repository.TodoRepository;
 import com.br.DiegoMelo.ToDoList.Dto.TodoDtoRequest;
 import com.br.DiegoMelo.ToDoList.Dto.TodoDtoResponse;
+import com.br.DiegoMelo.ToDoList.Exception.BadRequestException;
+import com.br.DiegoMelo.ToDoList.Exception.NotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -53,6 +55,10 @@ public class TodoService {
     // buscar por id
     public Optional<TodoDtoResponse> buscarPorId(Long id){
 
+        if (!todoRepository.existsById(id)){
+            throw new NotFoundException("ID "+ id + " NÃO ENCONTRADO!");
+        }
+
         // como o optional retorna um tipo entity precisamos fazer um casting para um DtoResponse
         return todoRepository.findById(id).map(tarefa -> new TodoDtoResponse(
                 tarefa.getId(),
@@ -65,10 +71,11 @@ public class TodoService {
     }
     // atualizar
     // recebemos um DtoRequest (nao possui id), o id sera passado no segundo parametro
-    public void atualizarTarefa(TodoDtoRequest todoDtoRequest,Long id) {
+    public void atualizarTarefa(TodoDtoRequest todoDtoRequest,Long id) throws NotFoundException, BadRequestException {
+
 
         // recebemos a entity do banco de dados atraves do metodo find by id
-        ToDoListEntity tarefa = todoRepository.findById(id).orElseThrow(() -> new RuntimeException("Tarefa não Encontrada"));
+        ToDoListEntity tarefa = todoRepository.findById(id).orElseThrow(() -> new NotFoundException("Tarefa não Encontrada"));
         //quando o banco de dados encontrar o id o objeto passara a ser o mesmo "objeto" armazenado do banco de dados
 
         // e aqui atualizamos os valores dele
@@ -81,8 +88,12 @@ public class TodoService {
         todoRepository.save(tarefa);
 
     }
+    // deletar tarefa
+    public void deletarTarefa(Long id) throws NotFoundException{
 
-    public void deletarTarefa(Long id){
+        if (!todoRepository.existsById(id)){
+            throw new NotFoundException("ID "+ id + "NÃO ENCONTRADO!");
+        }
 
         todoRepository.deleteById(id);
 

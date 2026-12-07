@@ -48,7 +48,7 @@ public class TodoController {
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.CREATED)
-    public void atualizarTarefa(@RequestBody TodoDtoRequest todoDtoRequest, @PathVariable Long id){
+    public void atualizarTarefa(@Valid @RequestBody TodoDtoRequest todoDtoRequest, @PathVariable Long id){
         todoService.atualizarTarefa(todoDtoRequest,id);
     }
 

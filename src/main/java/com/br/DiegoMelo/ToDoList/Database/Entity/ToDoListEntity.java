@@ -26,10 +26,10 @@ public class ToDoListEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     // anotação dizendo que este campo não popde ficar vazio
-    @NotBlank
+    @NotBlank(message = "Nome não pode ficar vazio!")
     private String nome;
     // neste caso não pode ficar nulo
-    @NotNull
+    @NotNull(message = "Data tem que ser preenchida corretamente e não pode ficar vazia!")
     private LocalDate dataCriacao;
     @Enumerated(EnumType.STRING)
     private StatusTarefa status;
