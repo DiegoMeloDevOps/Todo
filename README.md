@@ -14,6 +14,7 @@ O objetivo é aplicar conceitos fundamentais de desenvolvimento Back-end, organi
 - **Maven** – Gerenciamento de dependências.
 - **Lombok** – Redução de código repetitivo.
 - **Bean Validation** – Validação dos dados recebidos pela API.
+- **Springdoc OpenAPI / Swagger UI** — documentação e testes dos endpoints REST.
 
 ## 📁 Arquitetura do projeto
 
@@ -189,6 +190,15 @@ A API estará disponível em:
 ```text
 http://localhost:8080/v1/todo
 ```
+### 📖 Documentação da API
+
+O projeto conta com Swagger/OpenAPI para facilitar a visualização e a exploração dos endpoints.
+
+Com a aplicação em execução, acesse:
+
+http://localhost:8080/swagger-ui/index.html
+
+Por meio do Swagger é possível visualizar os endpoints disponíveis, consultar os parâmetros e testar as operações HTTP diretamente pela interface.
 
 ## 🎯 Objetivo do projeto
 
